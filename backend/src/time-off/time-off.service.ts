@@ -68,7 +68,7 @@ export class TimeOffService {
         }
       } else {
         timeOffReq.status = TimeOffStatus.REJECTED;
-        timeOffReq.rejectionReason = result.error;
+        timeOffReq.rejectionReason = result.error ?? 'Rejected by HCM';
       }
       return await this.requestRepo.save(timeOffReq);
     } catch (err) {
@@ -111,7 +111,7 @@ export class TimeOffService {
           }
         } else {
           req.status = TimeOffStatus.REJECTED;
-          req.rejectionReason = result.error;
+          req.rejectionReason = result.error ?? 'Rejected by HCM';
         }
         await this.requestRepo.save(req);
       } catch (err) {

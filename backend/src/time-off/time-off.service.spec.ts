@@ -5,7 +5,6 @@ import { getRepositoryToken } from '@nestjs/typeorm';
 import { Balance } from './entities/balance.entity';
 import { TimeOffRequest, TimeOffStatus } from './entities/time-off-request.entity';
 import { BadRequestException } from '@nestjs/common';
-
 describe('TimeOffService', () => {
   let service: TimeOffService;
   let hcmService: HcmService;
@@ -15,13 +14,11 @@ describe('TimeOffService', () => {
     create: jest.fn(),
     save: jest.fn(),
   };
-
   const mockRequestRepo = {
     create: jest.fn(),
     save: jest.fn(),
     find: jest.fn(),
   };
-
   const mockHcmService = {
     getBalance: jest.fn(),
     submitTimeOff: jest.fn(),
@@ -49,7 +46,7 @@ describe('TimeOffService', () => {
   describe('requestTimeOff', () => {
     it('should reject if local balance is insufficient', async () => {
       mockBalanceRepo.findOne.mockResolvedValue({ employeeId: '1', balance: 2 });
-      
+
       await expect(service.requestTimeOff({ employeeId: '1', locationId: 'L1', days: 5 }))
         .rejects
         .toThrow(BadRequestException);

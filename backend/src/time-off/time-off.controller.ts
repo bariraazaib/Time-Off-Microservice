@@ -1,10 +1,9 @@
 import { Controller, Get, Post, Body, Query, HttpCode, HttpStatus } from '@nestjs/common';
 import { TimeOffService } from './time-off.service';
 import { CreateTimeOffDto, BatchSyncDto } from './dto/create-time-off.dto';
-
 @Controller('time-off')
 export class TimeOffController {
-  constructor(private readonly timeOffService: TimeOffService) {}
+  constructor(private readonly timeOffService: TimeOffService) { }
 
   @Get('dashboard')
   getDashboard(
@@ -19,8 +18,6 @@ export class TimeOffController {
   requestTimeOff(@Body() dto: CreateTimeOffDto) {
     return this.timeOffService.requestTimeOff(dto);
   }
-
-  // Webhook for initial/periodic massive batch load from HCM
   @Post('sync/batch')
   @HttpCode(HttpStatus.OK)
   handleBatchSync(@Body() dto: BatchSyncDto) {
